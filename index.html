@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>每週宇宙連結小測驗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 柔軟、留白、陪伴式；像一張每週寄來的小卡，不說教
+   IDEA: 大雪節氣的夜空信箋——每一題都是一張冬日插畫卡，拆開一封本週宇宙寄來的信
+   PICTURE: 雪夜深青天幕＋一盞明黃的光；選項是手繪風扁平插畫，結果頁一張大插畫
+   COLOUR and TYPE: 深青 #0f3a40 主、霧白 #eef3f1 底、鼠尾草綠 #9fc3bc 輔、明黃 #f5c518 點亮；Noto Serif TC + Noto Sans TC
+   LAYOUT: 天幕標題，單欄題卡，選項 2×2 圖卡，結果像一封信 */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef3f1,#0b1d20);--ink:light-dark(#16302f,#e6efec);--soft:light-dark(#4d6664,#a9bdb9);
+--card:light-dark(#ffffff,#122a2e);--line:light-dark(#d5e1de,#24434a);--gold:#f5c518;--goldInk:light-dark(#8a6a00,#f5c518)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.sky{background:linear-gradient(180deg,#0b2a2f 0%,#0f3a40 60%,#1c5157 100%);color:#eef3f1;padding:clamp(28px,5vw,56px) max(5vw,16px) clamp(70px,9vw,110px);position:relative;overflow:hidden}
+.sky>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sky .in{position:relative;max-width:720px;margin:0 auto;text-align:center}
+.brand{font-size:14px;letter-spacing:.06em;color:#cfe0dc;margin:0 0 14px}
+h1{font:700 clamp(30px,6vw,46px)/1.15 "Noto Serif TC",serif;margin:0 0 12px;text-wrap:balance}
+.week{display:inline-block;margin:0;padding:6px 16px;border:1px solid rgba(245,197,24,.55);border-radius:999px;color:var(--gold);font-size:15px}
+.lead{margin:18px auto 0;max-width:30em;color:#d7e5e2}
+main{max-width:720px;margin:-64px auto 0;padding:0 16px 48px;position:relative}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,4vw,36px);box-shadow:0 18px 40px -24px rgba(8,30,33,.45)}
+.prog{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--soft);margin-bottom:16px}
+.bar{flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .4s ease}
+h2{font:700 clamp(20px,3.6vw,25px)/1.45 "Noto Serif TC",serif;margin:0 0 18px;text-wrap:balance}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{all:unset;box-sizing:border-box;display:flex;flex-direction:column;border:2px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;background:var(--card);transition:border-color .2s,transform .2s}
+.opt svg{display:block;width:100%;aspect-ratio:4/3;height:auto}
+.opt span{display:block;padding:10px 12px 12px;font-size:15px;line-height:1.5}
+.opt:hover{border-color:var(--gold)}
+.opt.on{border-color:var(--gold);transform:translateY(-2px)}
+.opt.on span{background:light-dark(#fff8dc,#2a2a14)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap}
+.btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;cursor:pointer;font-weight:500;font-size:16px}
+.btn.pri{background:var(--gold);color:#2a2100}
+.btn.pri[disabled]{opacity:.4;cursor:default}
+.btn.ghost{border:1px solid var(--line);color:var(--ink)}
+.wait{text-align:center;padding:48px 0;color:var(--soft)}
+.wait b{display:block;width:56px;height:56px;margin:0 auto 18px;border-radius:50%;background:radial-gradient(circle,#ffe27a 0 30%,rgba(245,197,24,.25) 31% 60%,transparent 61%);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.25);opacity:.6}}
+.hero{border-radius:16px;overflow:hidden;margin:0 0 18px}
+.hero svg{display:block;width:100%;aspect-ratio:16/9;height:auto}
+.res .tag{color:var(--goldInk);font-size:15px;margin:0 0 4px}
+.res h2{font-size:clamp(26px,5vw,34px);margin-bottom:12px}
+.quote{font:500 18px/1.7 "Noto Serif TC",serif;margin:0 0 18px;padding:14px 18px;border-radius:12px;background:light-dark(#fff8dc,#2a2a14)}
+.msg{font:500 18px/1.8 "Noto Serif TC",serif;margin:0 0 22px;white-space:pre-line}
+.blk{border-top:1px solid var(--line);padding:16px 0 2px}
+.blk h3{font-size:15px;font-weight:500;color:var(--goldInk);margin:0 0 6px}
+.blk p{margin:0 0 12px}
+.blk ol{margin:0 0 12px;padding-inline-start:1.3em}
+.invite{margin-top:16px;padding:18px 20px;border-radius:14px;background:light-dark(#e3eeeb,#0f3a40)}
+.invite p{margin:0 0 14px}.links{display:flex;flex-wrap:wrap;gap:10px}.links .btn{flex:1 1 180px;text-decoration:none}
+.note{font-size:13px;color:var(--soft);text-align:center;margin:22px auto 0;max-width:34em}
+.toast{min-height:1.5em;font-size:14px;color:var(--soft);margin-top:8px}
+.flake{animation:fall 6s ease-in-out infinite alternate}
+@keyframes fall{from{transform:translateY(-8px)}to{transform:translateY(30px)}}
+@media(prefers-reduced-motion:reduce){.bar i,.opt{transition:none}.flake,.wait b{animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2a2f"/><stop offset="1" stop-color="#1c5157"/></linearGradient>
+<linearGradient id="gD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcebe7"/><stop offset="1" stop-color="#f6f1e2"/></linearGradient>
+<radialGradient id="gG"><stop offset="0" stop-color="#ffe27a" stop-opacity=".95"/><stop offset=".4" stop-color="#f5c518" stop-opacity=".35"/><stop offset="1" stop-color="#f5c518" stop-opacity="0"/></radialGradient>
+<linearGradient id="gBeam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffe27a" stop-opacity="0"/></linearGradient>
+</defs></svg>
+
+<header class="sky">
+  <svg viewBox="0 0 800 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <circle cx="640" cy="80" r="110" fill="url(#gG)"/><circle cx="640" cy="80" r="16" fill="#ffe27a"/>
+    <g fill="#eef3f1" id="snow"></g>
+    <path d="M0 330 Q200 290 400 318 T800 300 V360 H0Z" fill="#eef3f1" opacity=".12"/>
+  </svg>
+  <div class="in">
+    <p class="brand">頻率好犀利｜Healy 練習室</p>
+    <h1>每週宇宙連結小測驗</h1>
+    <p class="week" id="wk">本週宇宙要告訴你的訊息</p>
+    <p class="lead"><span id="lead"></span><br>憑第一直覺，選五張畫面，打開這週寄給你的訊息。</p>
+  </div>
+</header>
+
+<main>
+  <section class="card" id="app" aria-live="polite"></section>
+  <p class="note">這是一份陪你覺察生活的小測驗，不是預測，也不取代任何專業建議。<br>每週一更新。</p>
+</main>
+
+<script src="weeks.js"></script>
+<script>
+{
+const T='#0f3a40',T2='#1c5157',D='#0a2428',M='#eef3f1',S='#9fc3bc',S2='#6fa59c',G='#f5c518',L='#ffe27a',W='#c9a27a',W2='#8f6a48';
+const night=`<rect width="160" height="120" fill="url(#gN)"/>`;
+const day=`<rect width="160" height="120" fill="url(#gD)"/>`;
+const snow=(n=10)=>Array.from({length:n},(_,k)=>`<circle cx="${(k*37+11)%160}" cy="${(k*23+7)%90}" r="${k%2?1:1.6}" fill="${M}" opacity=".7"/>`).join('');
+const steam=(x,y)=>`<path d="M${x} ${y} q-5 -7 0 -14 q5 -7 0 -14" stroke="${M}" stroke-width="2" fill="none" opacity=".7" stroke-linecap="round"/>`;
+const sun=(x,y,r=12)=>`<circle cx="${x}" cy="${y}" r="${r*2.4}" fill="url(#gG)"/><circle cx="${x}" cy="${y}" r="${r}" fill="${L}"/>`;
+const person=(x,c,s)=>`<circle cx="${x}" cy="56" r="9" fill="${W}"/><path d="M${x-14} 98 q0 -30 14 -30 q14 0 14 30z" fill="${c}"/><path d="M${x-9} 70 q9 6 18 0" stroke="${s}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+const SC={
+ /* Q1 */
+ bed:`${night}${snow(6)}<rect x="98" y="14" width="44" height="40" rx="4" fill="${T2}" stroke="${W2}" stroke-width="3"/>${sun(120,32,7)}<rect x="0" y="98" width="160" height="22" fill="${D}"/><rect x="16" y="72" width="128" height="28" rx="6" fill="${M}"/><ellipse cx="34" cy="70" rx="16" ry="8" fill="#fff"/><path d="M48 66 h92 a6 6 0 0 1 6 6 v20 h-98z" fill="${S}"/><circle cx="60" cy="64" r="8" fill="${W}"/>`,
+ walk:`${day}${sun(128,26,9)}<path d="M60 120 L76 58 h8 L100 120z" fill="${W}" opacity=".55"/><circle cx="32" cy="62" r="18" fill="${S}"/><rect x="30" y="72" width="4" height="22" fill="${W2}"/><circle cx="134" cy="66" r="15" fill="${S2}"/><rect x="132" y="74" width="4" height="20" fill="${W2}"/><rect x="0" y="90" width="160" height="30" fill="${S}" opacity=".35"/><g fill="${T}"><ellipse cx="76" cy="108" rx="4" ry="7"/><ellipse cx="88" cy="96" rx="3.5" ry="6"/><ellipse cx="78" cy="84" rx="3" ry="5"/></g>`,
+ meet:`${day}${sun(80,22,8)}<rect x="0" y="84" width="160" height="36" fill="${W}"/><rect x="0" y="84" width="160" height="6" fill="${W2}"/><path d="M36 54 h30 v26 a8 8 0 0 1 -8 8 h-14 a8 8 0 0 1 -8 -8z" fill="${M}"/><path d="M66 60 a7 7 0 0 1 0 14" stroke="${M}" stroke-width="4" fill="none"/><path d="M94 54 h30 v26 a8 8 0 0 1 -8 8 h-14 a8 8 0 0 1 -8 -8z" fill="${T2}"/><path d="M94 60 a7 7 0 0 0 0 14" stroke="${T2}" stroke-width="4" fill="none"/>${steam(51,50)}${steam(109,50)}<path d="M80 46 l-6 -6 a4 4 0 0 1 6 -5 a4 4 0 0 1 6 5z" fill="${G}"/>`,
+ tidy:`${day}<rect x="20" y="16" width="44" height="34" rx="3" fill="${M}" stroke="${S2}" stroke-width="2"/><path d="M28 40 l10 -12 l8 8 l6 -6 l6 10" stroke="${S2}" stroke-width="2" fill="none"/><rect x="0" y="82" width="160" height="38" fill="${W}"/><rect x="0" y="82" width="160" height="5" fill="${W2}"/><rect x="26" y="60" width="16" height="22" rx="3" fill="${T2}"/><path d="M34 60 q-12 -14 -4 -26 q6 10 4 26 q4 -18 14 -22 q0 14 -14 22" fill="${S2}"/><rect x="58" y="72" width="44" height="10" rx="2" fill="${T}"/><rect x="62" y="62" width="38" height="10" rx="2" fill="${S}"/><rect x="118" y="40" width="4" height="42" fill="${D}"/><path d="M108 40 h24 l-6 -14 h-12z" fill="${G}"/><circle cx="120" cy="50" r="16" fill="url(#gG)"/>`,
+ /* Q2 */
+ tea:`${night}${snow(8)}<ellipse cx="80" cy="96" rx="44" ry="8" fill="${T2}"/><path d="M50 62 h60 v14 a26 22 0 0 1 -60 0z" fill="${M}"/><path d="M110 66 a10 10 0 0 1 0 18" stroke="${M}" stroke-width="5" fill="none"/><ellipse cx="80" cy="62" rx="30" ry="5" fill="${W}"/>${steam(70,54)}${steam(88,52)}`,
+ rush:`${day}<g transform="rotate(-14 50 60)"><rect x="26" y="34" width="46" height="52" rx="4" fill="#fff" stroke="${S2}" stroke-width="2"/><rect x="26" y="34" width="46" height="12" rx="4" fill="${T2}"/></g><g transform="rotate(8 104 56)"><rect x="80" y="28" width="46" height="52" rx="4" fill="#fff" stroke="${S2}" stroke-width="2"/><rect x="80" y="28" width="46" height="12" rx="4" fill="${T}"/><text x="103" y="70" font-size="20" text-anchor="middle" fill="${T}" font-family="serif">7</text></g><g transform="rotate(22 120 90)"><rect x="104" y="72" width="34" height="38" rx="4" fill="#fff" stroke="${S2}" stroke-width="2"/><rect x="104" y="72" width="34" height="9" fill="${G}"/></g><path d="M14 100 q20 -8 40 0" stroke="${S2}" stroke-width="2" fill="none" stroke-dasharray="3 4"/>`,
+ letter:`${night}${snow(8)}<circle cx="80" cy="34" r="26" fill="url(#gG)"/><path d="M80 18 l4 10 l11 1 l-8 7 l3 11 l-10 -6 l-10 6 l3 -11 l-8 -7 l11 -1z" fill="${L}"/><rect x="40" y="60" width="80" height="48" rx="4" fill="${M}"/><path d="M40 62 l40 28 l40 -28" stroke="${S2}" stroke-width="3" fill="none"/>`,
+ check:`${day}<rect x="40" y="12" width="80" height="100" rx="6" fill="#fff" stroke="${S2}" stroke-width="2"/><rect x="66" y="6" width="28" height="12" rx="4" fill="${T2}"/>${[34,56,78].map((y,k)=>`<rect x="52" y="${y}" width="12" height="12" rx="3" fill="none" stroke="${T}" stroke-width="2"/>${k<2?`<path d="M54 ${y+6} l4 4 l8 -10" stroke="${G}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`:''}<rect x="72" y="${y+4}" width="36" height="4" rx="2" fill="${S}"/>`).join('')}`,
+ /* Q3 */
+ pot:`${night}<rect x="18" y="12" width="56" height="58" rx="4" fill="${T2}" stroke="${W2}" stroke-width="3"/><line x1="46" y1="12" x2="46" y2="70" stroke="${W2}" stroke-width="3"/>${snow(5)}<rect x="0" y="86" width="160" height="34" fill="${W2}"/><circle cx="104" cy="70" r="20" fill="${M}"/><path d="M84 66 q-14 -2 -16 -12" stroke="${M}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M120 60 a9 9 0 0 1 4 16" stroke="${M}" stroke-width="4" fill="none"/><rect x="96" y="46" width="16" height="6" rx="3" fill="${G}"/><path d="M136 76 h14 v6 a7 6 0 0 1 -14 0z" fill="${M}"/>${steam(104,44)}`,
+ trees:`${day}${sun(30,24,8)}<path d="M70 120 q30 -30 0 -50 q-20 -14 10 -30" stroke="${W}" stroke-width="14" fill="none" opacity=".7" stroke-linecap="round"/>${[[22,70,S2],[44,84,S],[118,66,S2],[140,82,S],[100,90,S2]].map(([x,y,c])=>`<path d="M${x} ${y-36} l16 36 h-32z" fill="${c}"/><rect x="${x-2}" y="${y}" width="4" height="10" fill="${W2}"/>`).join('')}`,
+ phone:`${day}<rect x="52" y="10" width="56" height="102" rx="10" fill="${T}"/><rect x="57" y="20" width="46" height="82" rx="4" fill="${M}"/><rect x="62" y="30" width="30" height="12" rx="6" fill="${S}"/><rect x="68" y="50" width="30" height="18" rx="9" fill="${G}"/><path d="M83 64 l-5 -5 a3 3 0 0 1 5 -4 a3 3 0 0 1 5 4z" fill="#fff"/><rect x="62" y="76" width="24" height="10" rx="5" fill="${S}"/><circle cx="124" cy="30" r="14" fill="url(#gG)"/>`,
+ note:`${day}<g transform="rotate(-6 80 62)"><rect x="34" y="20" width="92" height="84" rx="4" fill="#fff" stroke="${S2}" stroke-width="2"/>${[34,48,62,76,90].map(y=>`<circle cx="34" cy="${y}" r="3.5" fill="none" stroke="${T}" stroke-width="2"/><rect x="46" y="${y-2}" width="${y===90?30:66}" height="3" rx="1.5" fill="${S}"/>`).join('')}</g><g transform="rotate(38 120 80)"><rect x="112" y="40" width="8" height="64" rx="3" fill="${G}"/><path d="M112 104 l4 10 l4 -10z" fill="${T}"/></g>`,
+ /* Q4 */
+ music:`${night}${snow(6)}<rect x="30" y="66" width="70" height="40" rx="8" fill="${W}"/><circle cx="52" cy="86" r="11" fill="${W2}"/><circle cx="52" cy="86" r="5" fill="${D}"/><rect x="72" y="78" width="20" height="4" rx="2" fill="${D}"/><rect x="72" y="88" width="14" height="4" rx="2" fill="${D}"/><line x1="88" y1="66" x2="100" y2="44" stroke="${M}" stroke-width="2"/>${[[112,46],[132,30],[118,18]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="${L}"/><rect x="${x+3}" y="${y-16}" width="2.5" height="16" fill="${L}"/>`).join('')}`,
+ together:`${day}${sun(80,26,6)}<rect x="0" y="98" width="160" height="22" fill="${S}" opacity=".5"/>${person(52,T2,G)}${person(108,S2,M)}<path d="M80 52 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2z" fill="${G}"/>`,
+ clock:`${night}${snow(10)}<circle cx="80" cy="60" r="44" fill="url(#gG)"/><rect x="32" y="40" width="96" height="42" rx="10" fill="${D}" stroke="${G}" stroke-width="2"/><text x="80" y="72" font-size="28" text-anchor="middle" fill="${L}" font-family="ui-monospace,monospace" font-weight="700">11:11</text>`,
+ sprout:`${day}${sun(126,24,9)}<rect x="0" y="80" width="160" height="40" fill="${W2}"/><rect x="0" y="80" width="160" height="6" fill="${W}"/><path d="M50 80 l12 10 l-6 10 l14 20" stroke="${D}" stroke-width="2" fill="none"/><path d="M80 82 v-26" stroke="${S2}" stroke-width="4" stroke-linecap="round"/><path d="M80 64 q-20 -2 -22 -18 q18 0 22 18" fill="${S}"/><path d="M80 58 q18 -4 22 -20 q-18 2 -22 20" fill="${S2}"/>`,
+ /* Q5 / 結果 */
+ pine:`${night}${snow(12)}<rect x="0" y="100" width="160" height="20" fill="${M}" opacity=".9"/><path d="M80 14 l28 40 h-14 l22 30 h-18 l18 22 h-72 l18 -22 h-18 l22 -30 h-14z" fill="${S2}"/><path d="M80 14 l10 14 q-10 4 -20 0z M66 54 q14 6 28 0 l4 6 q-18 6 -36 0z M58 84 q22 6 44 0 l4 6 q-26 8 -52 0z" fill="${M}"/><rect x="76" y="106" width="8" height="10" fill="${W2}"/><g fill="${M}"><circle cx="118" cy="62" r="2.5"/><circle cx="126" cy="70" r="2"/><circle cx="122" cy="80" r="1.6"/></g>`,
+ tangyuan:`${night}<circle cx="80" cy="40" r="40" fill="url(#gG)"/><rect x="0" y="92" width="160" height="28" fill="${W2}"/><path d="M36 66 h88 a44 30 0 0 1 -88 0z" fill="${M}"/><ellipse cx="80" cy="66" rx="44" ry="7" fill="#f6e7d2"/>${[[62,63,'#fff'],[76,61,'#f4c6c0'],[90,63,'#fff'],[100,65,'#f4c6c0'],[70,67,'#f4c6c0'],[86,67,'#fff']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="6" fill="${c}"/>`).join('')}${steam(68,54)}${steam(92,52)}<path d="M110 50 l30 -26 M116 54 l30 -26" stroke="${W}" stroke-width="3" stroke-linecap="round"/>`,
+ sunrise:`${day}<rect x="0" y="70" width="160" height="50" fill="${S}"/><circle cx="80" cy="70" r="46" fill="url(#gG)"/><path d="M52 70 a28 28 0 0 1 56 0z" fill="${L}"/>${[-60,-30,0,30,60].map(a=>`<line x1="80" y1="70" x2="${80+Math.sin(a*Math.PI/180)*54}" y2="${70-Math.cos(a*Math.PI/180)*54}" stroke="${G}" stroke-width="2" opacity=".6"/>`).join('')}<rect x="0" y="70" width="160" height="2" fill="${M}"/>${[80,88,96,104].map((y,k)=>`<rect x="${70-k*4}" y="${y}" width="${20+k*8}" height="3" rx="1.5" fill="${L}" opacity=".8"/>`).join('')}`,
+ fireworks:`${night}${[[50,40,G,22],[110,32,L,18],[84,58,M,14]].map(([x,y,c,r])=>Array.from({length:12},(_,k)=>{const a=k*Math.PI/6;return `<line x1="${x+Math.cos(a)*r*.35}" y1="${y+Math.sin(a)*r*.35}" x2="${x+Math.cos(a)*r}" y2="${y+Math.sin(a)*r}" stroke="${c}" stroke-width="2" stroke-linecap="round"/>`}).join('')).join('')}<path d="M0 120 v-22 h14 v-12 h12 v18 h10 v-26 h16 v20 h12 v-14 h14 v24 h12 v-30 h14 v22 h12 v-12 h14 v16 h16 v16z" fill="${D}"/>${[[20,100],[46,92],[78,104],[110,96],[132,104]].map(([x,y])=>`<rect x="${x}" y="${y}" width="4" height="4" fill="${L}"/>`).join('')}`,
+ candle:`${night}${snow(6)}<rect x="0" y="96" width="160" height="24" fill="${D}"/><circle cx="80" cy="42" r="40" fill="url(#gG)"/><ellipse cx="80" cy="96" rx="30" ry="6" fill="${W2}"/><rect x="66" y="52" width="28" height="44" rx="3" fill="${M}"/><path d="M80 24 q10 14 0 24 q-10 -10 0 -24z" fill="${L}"/><path d="M80 34 q4 6 0 10 q-4 -4 0 -10z" fill="#fff"/><line x1="80" y1="48" x2="80" y2="52" stroke="${D}" stroke-width="2"/>`,
+ lamp:`${night}${snow(14)}<rect x="30" y="34" width="100" height="86" fill="${T2}"/><path d="M22 36 l58 -26 l58 26z" fill="${D}"/><rect x="58" y="56" width="44" height="40" rx="3" fill="${L}"/><circle cx="80" cy="76" r="34" fill="url(#gG)"/><line x1="80" y1="56" x2="80" y2="96" stroke="${W2}" stroke-width="3"/><line x1="58" y1="76" x2="102" y2="76" stroke="${W2}" stroke-width="3"/><rect x="0" y="108" width="160" height="12" fill="${M}" opacity=".85"/>`,
+ river:`${day}${sun(118,30,10)}<path d="M0 64 q40 -24 80 -4 t80 -8 v68 h-160z" fill="${S}" opacity=".7"/><path d="M0 78 q50 -16 100 2 t60 -6 v46 h-160z" fill="${S2}" opacity=".6"/><path d="M56 120 q10 -26 40 -36 q20 -6 30 -10 q-24 2 -40 8 q-40 14 -50 38z" fill="${M}"/><rect x="0" y="58" width="160" height="6" fill="#fff" opacity=".6"/><rect x="0" y="74" width="160" height="5" fill="#fff" opacity=".5"/>`,
+ door:`${night}${snow(6)}<rect x="0" y="100" width="160" height="20" fill="${D}"/><path d="M84 100 L160 120 V112 L100 100z" fill="url(#gBeam)"/><path d="M84 100 L150 120 L40 120 L68 100z" fill="${L}" opacity=".35"/><rect x="52" y="22" width="48" height="78" fill="${L}"/><circle cx="76" cy="60" r="44" fill="url(#gG)"/><path d="M52 22 l18 6 v78 l-18 -6z" fill="${W2}"/><circle cx="66" cy="66" r="2" fill="${G}"/>`,
+ root:`${day}${sun(130,20,7)}<rect x="0" y="62" width="160" height="58" fill="${W2}"/><rect x="0" y="62" width="160" height="4" fill="${W}"/><rect x="77" y="34" width="6" height="30" fill="${W}"/><circle cx="80" cy="30" r="16" fill="${S2}"/><circle cx="70" cy="36" r="10" fill="${S}"/><circle cx="91" cy="36" r="10" fill="${S}"/><path d="M80 64 v20 q0 10 -16 22 M80 80 q8 10 24 14 M80 88 q-4 14 4 26 M74 72 q-18 2 -30 14 M86 72 q16 0 28 10" stroke="${G}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`
+};
+const svg=(k,ar)=>`<svg viewBox="0 0 160 120"${ar?' preserveAspectRatio="xMidYMid slice"':''} aria-hidden="true">${SC[k]}</svg>`;
+
+const WEEKS=window.WEEKS||[];
+const today=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
+const fromHash=()=>{const h=location.hash.replace('#w-','');return WEEKS.find(w=>w.id===h)};
+let WK=fromHash()||[...WEEKS].reverse().find(w=>w.id<=today)||WEEKS[0];
+let Q=WK.q,R=WK.r;
+function head(){document.getElementById('wk').textContent=`本週宇宙要告訴你的訊息（${WK.label}）`;document.getElementById('lead').textContent=WK.lead}
+head();
+const app=document.getElementById('app');
+let i=0,ans=[];
+function quiz(){
+  const it=Q[i];
+  app.innerHTML=`<div class="prog"><span>第 ${i+1} / ${Q.length} 題</span><div class="bar"><i style="width:${(i/Q.length)*100}%"></i></div></div>
+  <h2>${it.q}</h2>
+  <div class="opts" role="radiogroup">${it.o.map((o,k)=>`<button class="opt${ans[i]===k?' on':''}" role="radio" aria-checked="${ans[i]===k}" data-k="${k}">${svg(o[2])}<span>${o[0]}</span></button>`).join('')}</div>
+  <div class="nav">${i>0?'<button class="btn ghost" id="back">上一題</button>':'<span></span>'}
+  <button class="btn pri" id="next" ${ans[i]==null?'disabled':''}>${i===Q.length-1?'打開本週訊息':'下一題'}</button></div>`;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ans[i]=+b.dataset.k;quiz()});
+  const bk=document.getElementById('back');if(bk)bk.onclick=()=>{i--;quiz()};
+  document.getElementById('next').onclick=()=>{if(ans[i]==null)return;if(i<Q.length-1){i++;quiz()}else waiting()};
+}
+function waiting(){
+  app.innerHTML=`<div class="wait"><b></b>正在聆聽你這週的頻率⋯⋯</div>`;
+  setTimeout(result,1400);
+}
+function pick(){
+  const c={A:0,B:0,C:0,D:0};ans.forEach((k,n)=>c[Q[n].o[k][1]]++);
+  let best=Q[Q.length-1].o[ans[Q.length-1]][1];
+  for(const t in c)if(c[t]>c[best])best=t;return best;
+}
+function result(){
+  const r=R[pick()];
+  app.innerHTML=`<div class="res">
+  <div class="hero">${svg(r.img,1).replace('viewBox="0 0 160 120"','viewBox="0 7.5 160 90"')}</div>
+  <p class="tag">你這週的宇宙身分是</p>
+  <h2>${r.name}</h2>
+  <p class="quote">${r.quote}</p>
+  <p class="msg">${r.msg}</p>
+  <div class="blk"><h3>這週，留意生活裡的發生</h3><p>${r.see}</p></div>
+  <div class="blk"><h3>一分鐘顯化小練習</h3><ol>${r.prac.map(p=>`<li>${p}</li>`).join('')}</ol></div>
+  <div class="blk"><h3>本週頻率陪伴</h3><p>${r.freq}</p></div>
+  <div class="invite"><p>這週有什麼「剛剛好」的事發生了嗎？<br>如果你願意，回到 LINE 告訴我們。每一個發生，都是宇宙一直在的證據。</p>
+  <div class="links"><a class="btn pri" href="https://lin.ee/Z15Q05Z">加入頻率好犀利 LINE</a><a class="btn ghost" href="https://vibe4healy.com">逛逛頻率好犀利官網</a></div></div>
+  <div class="nav"><button class="btn ghost" id="again">重新測一次</button><button class="btn pri" id="copy">複製我的本週訊息</button></div>
+  <div class="toast" id="toast"></div></div>`;
+  document.getElementById('again').onclick=()=>{i=0;ans=[];quiz()};
+  document.getElementById('copy').onclick=async()=>{
+    const txt=`【本週宇宙要告訴你的訊息（${WK.label}）】\n我這週的宇宙身分是：${r.name}\n${r.quote}\n\n— 每週宇宙連結小測驗｜頻率好犀利`;
+    const tt=document.getElementById('toast');
+    try{await navigator.clipboard.writeText(txt);tt.textContent='已複製，可以貼到 LINE、Threads 或 IG 限動分享。'}catch(e){tt.textContent='這個瀏覽器無法自動複製，請長按文字手動複製。'}
+  };
+  app.scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.getElementById('snow').innerHTML=Array.from({length:42},(_,n)=>`<circle class="flake" style="animation-delay:-${n%6}s" cx="${(n*137)%800}" cy="${(n*71)%330}" r="${(n%3)+1}" opacity="${.3+(n%4)*.15}"/>`).join('');
+window.addEventListener('hashchange',()=>{const w=fromHash();if(w){WK=w;Q=WK.q;R=WK.r;i=0;ans=[];head();quiz()}});
+quiz();
+}
+</script>
+</body>
+</html>
